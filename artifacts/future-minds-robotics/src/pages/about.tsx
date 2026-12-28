@@ -1,12 +1,10 @@
 import { Link } from 'wouter';
 import { SiteFrame } from '@/components/site-frame';
 import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, legalStatus, placeLine } from '@/data/org';
-import { useDocumentTitle } from '@/hooks/use-document-title';
 import hassanPhoto from '/profile.jpg';
 import somayahPhoto from '@/assets/somayah.png';
 
 export default function AboutPage() {
-  useDocumentTitle('About · FutureMinds Robotics');
   return (
     <SiteFrame>
       <main>
@@ -14,13 +12,13 @@ export default function AboutPage() {
           <div className="section-wrap">
             <p className="font-mono-custom text-[10px] tracking-[.14em]">{placeLine.toUpperCase()}</p>
             <h1 className="font-display mt-4 max-w-3xl text-5xl font-bold tracking-[-.06em] sm:text-7xl">Student-led. Adult-backed.</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed">FutureMinds Robotics is a student-led youth STEM nonprofit based in {placeLine}, serving middle and high school students from the community.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed">FutureMinds Robotics is a student-led program fiscally sponsored by Hack Club, based in {placeLine}, serving middle and high school students from the community.</p>
           </div>
         </section>
         <section className="paper-grid py-16">
           <div className="section-wrap grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
             <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
-              <p className="eyebrow text-[hsl(var(--primary))]">Legal status</p>
+              <p className="eyebrow text-[hsl(var(--primary-ink))]">Legal status</p>
               <p className="mt-4 text-lg leading-relaxed" data-testid="text-legal-status">{legalStatus}</p>
               <p className="mt-4 text-sm">
                 <a className="font-semibold underline" href={fiscalSponsorshipUrl}>Hack Club fiscal sponsorship</a>
@@ -31,7 +29,7 @@ export default function AboutPage() {
             <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] p-7 text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
               <img src={hassanPhoto} alt="Hassan Zaanoun" className="h-24 w-24 rounded-2xl border-2 border-[hsl(var(--foreground))] object-cover" />
               <p className="mt-6 font-display text-3xl font-bold tracking-[-.04em]">Hassan Zaanoun</p>
-              <p className="mt-2 text-sm opacity-80">Student Founder and Captain. Monroe Township High School. Co-founder: Rayan Singer.</p>
+              <p className="mt-2 text-sm">Student Founder and Captain. Monroe Township High School. Co-founder: Rayan Singer.</p>
             </article>
             <h2 className="font-display text-4xl font-bold tracking-[-.05em] lg:col-span-2">Adult officers</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-2" data-testid="text-adult-officer">

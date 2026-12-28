@@ -10,7 +10,10 @@ import FllPage from '@/pages/fll';
 import Home from '@/pages/home';
 import MoonPage from '@/pages/moon';
 import NotFound from '@/pages/not-found';
+import PrivacyPage from '@/pages/privacy';
 import SponsorsPage from '@/pages/sponsors';
+import TermsPage from '@/pages/terms';
+import { usePageMeta } from '@/hooks/use-document-title';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
@@ -32,6 +35,7 @@ function ScrollToTop() {
 }
 
 function Router() {
+  usePageMeta();
   return (
     <RoutedErrorBoundary>
       <ScrollToTop />
@@ -42,6 +46,8 @@ function Router() {
         <Route path="/sponsors" component={SponsorsPage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/contact" component={ContactPage} />
+        <Route path="/privacy" component={PrivacyPage} />
+        <Route path="/terms" component={TermsPage} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

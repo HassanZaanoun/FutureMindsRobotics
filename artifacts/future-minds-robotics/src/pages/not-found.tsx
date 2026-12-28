@@ -1,9 +1,6 @@
 import { Link } from 'wouter';
 import { SiteFrame } from '@/components/site-frame';
-import { useDocumentTitle } from '@/hooks/use-document-title';
-
 export default function NotFound() {
-  useDocumentTitle('Page not found · FutureMinds Robotics');
   return (
     <SiteFrame>
       <main>

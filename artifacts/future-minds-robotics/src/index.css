@@ -47,14 +47,15 @@
   --foreground: 227 34% 17%;
   --border: 226 20% 80%;
   --input: 226 20% 80%;
-  --ring: 174 77% 32%;
+  --ring: 174 77% 18%;
   --card: 44 42% 97%;
   --card-foreground: 227 34% 17%;
   --card-border: 226 20% 80%;
   --popover: 44 42% 97%;
   --popover-foreground: 227 34% 17%;
   --popover-border: 226 20% 80%;
-  --primary: 174 77% 32%;
+  --primary: 174 77% 28%;
+  --primary-ink: 174 77% 18%;
   --primary-foreground: 45 43% 96%;
   --secondary: 29 89% 61%;
   --secondary-foreground: 227 34% 17%;
@@ -69,7 +70,7 @@
   --sidebar-border: 227 29% 26%;
   --sidebar-primary: 29 89% 61%;
   --sidebar-primary-foreground: 227 34% 17%;
-  --sidebar-accent: 174 77% 32%;
+  --sidebar-accent: 174 77% 28%;
   --sidebar-accent-foreground: 45 43% 96%;
   --app-font-sans: 'Outfit', sans-serif;
   --app-font-mono: 'DM Mono', monospace;
@@ -122,6 +123,11 @@
     min-width: 320px;
   }
   button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+  :focus-visible {
+    outline: 3px solid hsl(var(--foreground));
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px hsl(var(--card));
+  }
   ::selection { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
 }
 

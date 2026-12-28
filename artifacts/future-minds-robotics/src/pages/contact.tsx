@@ -1,9 +1,7 @@
 import { SiteFrame } from '@/components/site-frame';
 import { composeUrl, contactEmail, placeLine } from '@/data/org';
-import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function ContactPage() {
-  useDocumentTitle('Contact · FutureMinds Robotics');
   return (
     <SiteFrame>
       <main>

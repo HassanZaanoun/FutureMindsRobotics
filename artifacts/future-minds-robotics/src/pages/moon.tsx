@@ -1,6 +1,5 @@
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame } from '@/components/site-frame';
-import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const topics = [
   { name: 'Power Generation and Storage', note: 'Ways to generate, store, and distribute reliable energy.', ours: true },
@@ -18,7 +17,6 @@ const steps = [
 ];
 
 export default function MoonPage() {
-  useDocumentTitle('Moon Base · FutureMinds Robotics');
   return (
     <SiteFrame>
       <main>
@@ -33,7 +31,7 @@ export default function MoonPage() {
 
         <section className="bg-[hsl(var(--background))] py-20 sm:py-28" aria-labelledby="moon-challenge-title">
           <div className="section-wrap grid gap-10 lg:grid-cols-[11rem_minmax(0,42rem)] lg:gap-16">
-            <p className="eyebrow text-[hsl(var(--primary))]">The competition</p>
+            <p className="eyebrow text-[hsl(var(--primary-ink))]">The competition</p>
             <div>
               <h2 id="moon-challenge-title" className="font-display text-4xl font-bold leading-[1] tracking-[-.05em] sm:text-5xl">What the NASA Moon Base Challenge is.</h2>
               <div className="mt-8 space-y-5 text-lg leading-relaxed">
@@ -47,13 +45,13 @@ export default function MoonPage() {
 
         <section className="border-y border-[hsl(var(--foreground)/.12)] bg-[hsl(var(--card))] py-20 sm:py-28" aria-labelledby="moon-entry-title">
           <div className="section-wrap grid gap-10 lg:grid-cols-[11rem_minmax(0,42rem)] lg:gap-16">
-            <p className="eyebrow text-[hsl(var(--primary))]">What teams turn in</p>
+            <p className="eyebrow text-[hsl(var(--primary-ink))]">What teams turn in</p>
             <div>
               <h2 id="moon-entry-title" className="font-display text-4xl font-bold leading-[1] tracking-[-.05em] sm:text-5xl">A paper, and a pitch for finalists.</h2>
               <ol className="mt-10 divide-y divide-[hsl(var(--foreground)/.12)] border-y border-[hsl(var(--foreground)/.12)]">
                 {steps.map((step, index) => (
                   <li key={step.label} className="grid gap-2 py-6 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                    <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary))]">0{index + 1} / {step.label.toUpperCase()}</p>
+                    <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary-ink))]">0{index + 1} / {step.label.toUpperCase()}</p>
                     <p className="text-base leading-relaxed">{step.text}</p>
                   </li>
                 ))}
@@ -64,14 +62,14 @@ export default function MoonPage() {
 
         <section className="bg-[hsl(var(--background))] py-20 sm:py-28" aria-labelledby="moon-topics-title">
           <div className="section-wrap grid gap-10 lg:grid-cols-[11rem_minmax(0,42rem)] lg:gap-16">
-            <p className="eyebrow text-[hsl(var(--primary))]">Six topics</p>
+            <p className="eyebrow text-[hsl(var(--primary-ink))]">Six topics</p>
             <div>
               <h2 id="moon-topics-title" className="font-display text-4xl font-bold leading-[1] tracking-[-.05em] sm:text-5xl">One topic per team.</h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">These are the six topics in the challenge. This team took the first.</p>
               <ol className="mt-8">
                 {topics.map((topic, index) => (
                   <li key={topic.name} className={`border-t border-[hsl(var(--foreground)/.12)] py-5 last:border-b ${topic.ours ? 'border-l-4 border-l-[hsl(var(--primary))] pl-5' : 'pl-6'}`}>
-                    <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary))]">0{index + 1}{topic.ours ? ' / OUR TOPIC' : ''}</p>
+                    <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary-ink))]">0{index + 1}{topic.ours ? ' / OUR TOPIC' : ''}</p>
                     <p className="mt-2 font-display text-2xl font-bold tracking-[-.04em]">{topic.name}</p>
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">{topic.note}</p>
                   </li>

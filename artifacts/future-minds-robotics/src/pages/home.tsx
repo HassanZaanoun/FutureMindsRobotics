@@ -7,8 +7,7 @@ import somayahPhoto from '@/assets/somayah.png';
 import { SectionHeading } from '@/components/section-heading';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import hassanPhoto from '/profile.jpg';
-import { contactEmail, donateUrl, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
-import { useDocumentTitle } from '@/hooks/use-document-title';
+import { contactEmail, donateUrl, heroFiscalLine, legalStatus, placeLine, sponsorshipDocumentUrl } from '@/data/org';
 
 const programs = [
   { href: '/first-lego-league', competitionUrl: 'https://www.firstlegoleague.org/', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'Team 62281, since 2023. High school mentors and grades 4–8 build a LEGO robot and take it to competition.', testId: 'fll', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
@@ -16,7 +15,6 @@ const programs = [
 ];
 
 export default function Home() {
-  useDocumentTitle('FutureMinds Robotics');
   const openContact = useContact();
   return (
     <SiteFrame>
@@ -27,7 +25,7 @@ export default function Home() {
           <div className="section-wrap relative grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
             <div className="max-w-2xl">
               <p className="mb-7 font-mono-custom text-[10px] font-medium tracking-[.14em]">{placeLine.toUpperCase()} · STUDENT STEM NONPROFIT</p>
-              <h1 id="hero-title" className="font-display text-balance text-[clamp(3.7rem,8vw,7.2rem)] font-bold leading-[.86] tracking-[-.08em]">FutureMinds<br /><span className="text-[hsl(var(--primary))]">Robotics.</span></h1>
+              <h1 id="hero-title" className="font-display text-balance text-[clamp(3.7rem,8vw,7.2rem)] font-bold leading-[.86] tracking-[-.08em]">FutureMinds<br /><span className="text-[hsl(var(--primary-ink))]">Robotics.</span></h1>
               <p className="mt-8 max-w-lg text-lg leading-relaxed sm:text-xl">Students in {placeLine} build, compete, and lead. Two teams share one workshop.</p>
               <p className="mt-5 max-w-xl text-base leading-relaxed" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
               <div className="mt-9 flex flex-wrap gap-4">
@@ -44,7 +42,7 @@ export default function Home() {
                   <span className="font-display text-lg font-bold tracking-[-.04em]">{program.short}</span>
                 </Link>
               ))}
-              <p className="pointer-events-none absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">TWO TEAMS / ONE WORKSHOP</p>
+              <p className="pointer-events-none absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground))]">TWO TEAMS / ONE WORKSHOP</p>
             </div>
           </div>
           <div className="mt-10 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
@@ -65,10 +63,10 @@ export default function Home() {
             </a>
             <div>
               <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-5xl">Fiscal sponsorship.</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed" data-testid="text-legal-status">FutureMinds Robotics is a fiscally sponsored nonprofit organization through Hack Club. The Hack Foundation (Hack Club Bank) is a 501(c){'\u2060'}(3), EIN 81-2908499. Donations are made to The Hack Foundation for the benefit of FutureMinds Robotics.</p>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed" data-testid="text-legal-status">{legalStatus}</p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Fiscal sponsorship is not an endorsement. We are not a Hack Club chapter.</p>
               <p className="mt-4 text-sm">
-                <a href={sponsorshipDocumentUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4" data-testid="link-fiscal-agreement">Official fiscal sponsorship agreement</a>
+                <a href={sponsorshipDocumentUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary-ink))] underline-offset-4" data-testid="link-fiscal-agreement">Official fiscal sponsorship agreement</a>
               </p>
             </div>
           </div>
@@ -100,7 +98,7 @@ export default function Home() {
         <section className="paper-grid py-24 sm:py-32" aria-labelledby="officers-title">
           <div className="section-wrap grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div>
-              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adults</p>
+              <p className="eyebrow mb-5 text-[hsl(var(--primary-ink))]">03 / Adults</p>
               <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Adult officers are the adults responsible for the organization.</p>
             </div>
@@ -119,7 +117,7 @@ export default function Home() {
 
         <section id="about" className="bg-[hsl(var(--background))] py-24 sm:py-32">
           <div className="section-wrap">
-            <SectionHeading eyebrow="05 / About us" title={<>Hassan and <span className="text-[hsl(var(--primary))]">Rayan.</span></>} body="Hassan Zaanoun and Rayan Singer started FutureMinds Robotics." />
+            <SectionHeading eyebrow="04 / About us" title={<>Hassan and <span className="text-[hsl(var(--primary-ink))]">Rayan.</span></>} body="Hassan Zaanoun and Rayan Singer started FutureMinds Robotics." />
             <div className="mt-14 grid gap-5 sm:grid-cols-2">
               <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] sm:p-10">
                 <div className="flex items-start justify-between">
@@ -129,9 +127,9 @@ export default function Home() {
                   <span className="font-mono-custom text-[10px] tracking-[.14em]">FOUNDING TEAM / 01</span>
                 </div>
                 <div className="mt-16">
-                  <p className="eyebrow text-[hsl(var(--primary))]">Student Founder & Captain</p>
+                  <p className="eyebrow text-[hsl(var(--foreground))]">Student Founder & Captain</p>
                   <h3 className="mt-3 font-display text-4xl font-bold tracking-[-.06em] sm:text-5xl">Hassan Zaanoun</h3>
-                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-[hsl(var(--foreground)/.72)]">Student at Monroe Township High School. Main coach of FLL team 62281 and founder of FutureMinds Robotics.</p>
+                  <p className="mt-4 max-w-sm text-sm leading-relaxed">Student at Monroe Township High School. Mentor of FLL team 62281 through November 28, 2026, and founder of FutureMinds Robotics.</p>
                 </div>
               </article>
               <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] sm:p-10">
@@ -140,7 +138,7 @@ export default function Home() {
                   <span className="font-mono-custom text-[10px] tracking-[.14em]">FOUNDING TEAM / 02</span>
                 </div>
                 <div className="mt-16">
-                  <p className="eyebrow text-[hsl(var(--primary))]">Co-founder</p>
+                  <p className="eyebrow text-[hsl(var(--primary-ink))]">Co-founder</p>
                   <h3 className="mt-3 font-display text-4xl font-bold tracking-[-.06em] sm:text-5xl">Rayan Singer</h3>
                 </div>
               </article>
@@ -150,12 +148,12 @@ export default function Home() {
 
         <section className="bg-[hsl(var(--primary))] py-24 text-[hsl(var(--primary-foreground))] sm:py-32">
           <div className="section-wrap">
-            <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">06 / Help</p>
+            <p className="eyebrow mb-5 text-[hsl(var(--primary-foreground))]">05 / Help</p>
             <h2 className="font-display max-w-3xl text-balance text-5xl font-bold leading-[.92] tracking-[-.07em] sm:text-7xl">Volunteer, donate, or email.</h2>
             <div className="mt-16 grid gap-4 md:grid-cols-3">
-              <button type="button" onClick={() => openContact('volunteer')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-volunteer"><HeartHandshake size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Volunteer</h3><p className="mt-3 text-sm leading-relaxed opacity-70">Come to a meeting and help.</p></button>
-              <a href={donateUrl} target="_blank" rel="noreferrer" className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="link-involved-support"><Sparkles size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Donate</h3><p className="mt-3 text-sm leading-relaxed opacity-70">Donations go to The Hack Foundation for FutureMinds Robotics.</p></a>
-              <button type="button" onClick={() => openContact('contact')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-connect"><MessageCircle size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Email</h3><p className="mt-3 text-sm leading-relaxed opacity-70">{contactEmail}</p></button>
+              <button type="button" onClick={() => openContact('volunteer')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-volunteer"><HeartHandshake size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Volunteer</h3><p className="mt-3 text-sm leading-relaxed">Come to a meeting and help.</p></button>
+              <a href={donateUrl} target="_blank" rel="noreferrer" className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="link-involved-support"><Sparkles size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Donate</h3><p className="mt-3 text-sm leading-relaxed">Donations go to The Hack Foundation for FutureMinds Robotics.</p></a>
+              <button type="button" onClick={() => openContact('contact')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-connect"><MessageCircle size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Email</h3><p className="mt-3 text-sm leading-relaxed">{contactEmail}</p></button>
             </div>
           </div>
         </section>

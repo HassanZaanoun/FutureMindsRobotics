@@ -5,7 +5,6 @@ import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import bioennoInk from '@/assets/sponsors/bioenno-power-ink.png';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { sponsorSections, sponsors, type CompetitionId, type Sponsor } from '@/data/sponsors';
-import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const sectionMarks: Record<CompetitionId, { index: string; logo: string; alt: string; tone: string; wash: string }> = {
   fll: { index: '01', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', tone: 'bg-[hsl(var(--accent))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
@@ -76,7 +75,6 @@ function SponsorMark({ sponsor, onLogoEnter, onLogoLeave }: { sponsor: Sponsor; 
 }
 
 export default function SponsorsPage() {
-  useDocumentTitle('Sponsors · FutureMinds Robotics');
   const openContact = useContact();
   const [showBrand, setShowBrand] = useState(false);
   const bioenno = sponsors.find((sponsor) => sponsor.href === 'https://www.bioennopower.com');
@@ -94,7 +92,7 @@ export default function SponsorsPage() {
         </section>
         <section className="paper-grid relative z-10 py-16 sm:py-24" aria-labelledby="sponsors-by-competition">
           <div className="section-wrap">
-            <p id="sponsors-by-competition" className="eyebrow mb-8 text-[hsl(var(--primary))]">By competition</p>
+            <p id="sponsors-by-competition" className="eyebrow mb-8 text-[hsl(var(--primary-ink))]">By competition</p>
             <div className="grid gap-8">
               {sponsorSections.map((section) => {
                 const mark = sectionMarks[section.id];

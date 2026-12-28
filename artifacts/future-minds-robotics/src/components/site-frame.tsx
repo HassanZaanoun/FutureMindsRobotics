@@ -1,7 +1,8 @@
 import { type ReactNode, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
-import logoImage from '@assets/future-minds-robotics-logo-clean.png';
+import logoPng from '@/assets/logo.png';
+import logoWebp from '@/assets/logo.webp';
 import { ContactModal } from '@/components/contact-modal';
 import { useContact, useContactPanel } from '@/components/contact-context';
 import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine } from '@/data/org';
@@ -22,10 +23,13 @@ function isCurrent(location: string, href: string) {
 function Logo() {
   return (
     <Link href="/" className="flex items-center gap-3" data-testid="link-logo">
-      <img src={logoImage} alt="" className="h-14 w-14 shrink-0 rounded-xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] object-contain p-1 shadow-[4px_4px_0_hsl(var(--foreground))]" />
+      <picture>
+        <source srcSet={logoWebp} type="image/webp" />
+        <img src={logoPng} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] object-contain p-1 shadow-[4px_4px_0_hsl(var(--foreground))]" />
+      </picture>
       <span className="leading-none">
         <span className="font-display block text-[15px] font-bold tracking-tight">FUTURE MINDS</span>
-        <span className="font-mono-custom mt-1 block text-[9px] tracking-[.16em] opacity-70">ROBOTICS</span>
+        <span className="font-mono-custom mt-1 block text-[9px] tracking-[.16em]">ROBOTICS</span>
       </span>
     </Link>
   );
@@ -77,14 +81,16 @@ export function SiteFrame({ children }: { children: ReactNode }) {
               <p className="mt-2 text-sm">Email: <a className="underline decoration-[hsl(var(--secondary))] underline-offset-4" href={`mailto:${contactEmail}`} data-testid="text-footer-email">{contactEmail}</a></p>
               <p className="mt-2 text-sm text-[hsl(var(--card)/.7)]" data-testid="text-footer-adult-officers">Adult officers: {adultOfficers.map((officer) => officer.name).join(' and ')}</p>
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[hsl(var(--card)/.75)]">
+            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[hsl(var(--card)/.9)]">
               {tabs.map((tab) => (
                 <Link key={tab.href} href={tab.href} className="hover:text-[hsl(var(--secondary))]" data-testid={`link-footer-${tab.testId}`}>{tab.label}</Link>
               ))}
               <a href={donateUrl} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--secondary))]" data-testid="link-footer-donate">Donate</a>
+              <Link href="/privacy" className="hover:text-[hsl(var(--secondary))]" data-testid="link-footer-privacy">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-[hsl(var(--secondary))]" data-testid="link-footer-terms">Terms</Link>
             </div>
           </div>
-          <div className="section-wrap mt-10 flex flex-col justify-between gap-3 border-t border-[hsl(var(--card)/.15)] pt-5 font-mono-custom text-[9px] tracking-[.12em] text-[hsl(var(--card)/.4)] sm:flex-row sm:items-center">
+          <div className="section-wrap mt-10 flex flex-col justify-between gap-3 border-t border-[hsl(var(--card)/.15)] pt-5 font-mono-custom text-[9px] tracking-[.12em] text-[hsl(var(--card)/.8)] sm:flex-row sm:items-center">
             <span>© 2026 FUTURE MINDS ROBOTICS</span>
             <span>MONROE TOWNSHIP, NEW JERSEY</span>
           </div>

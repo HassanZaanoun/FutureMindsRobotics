@@ -31,6 +31,14 @@ function escapeHtml(value: string) {
     .replaceAll('"', '&quot;');
 }
 
+const sponsorsCrawlableBody = `<div id="root">
+      <main>
+        <h1>Sponsors by competition</h1>
+        <p>Our sponsors support the teams.</p>
+        <p>Bioenno Power sponsors our NASA Moon Base Challenge team. <a href="https://www.bioennopower.com">Bioenno Power</a></p>
+      </main>
+    </div>`;
+
 function applyPageSeo(html: string, page: PageSeo) {
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
@@ -46,6 +54,11 @@ function applyPageSeo(html: string, page: PageSeo) {
     .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${description}" />`)
     .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${ogImageUrl}" />`);
+}
+
+function applyCrawlableBody(html: string, page: PageSeo) {
+  if (page.path !== '/sponsors') return html;
+  return html.replace('<div id="root"></div>', sponsorsCrawlableBody);
 }
 
 function githubPagesStaticRoutes() {
@@ -68,7 +81,7 @@ function githubPagesStaticRoutes() {
         if (page.path === '/') continue;
         const routeDir = path.join(outDir, page.path.replace(/^\//, ''));
         fs.mkdirSync(routeDir, { recursive: true });
-        const routeHtml = applyPageSeo(builtHtml, page);
+        const routeHtml = applyCrawlableBody(applyPageSeo(builtHtml, page), page);
         fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
         // GitHub Pages serves /privacy from privacy.html with HTTP 200.
         // A folder index alone often 301s /privacy to /privacy/.

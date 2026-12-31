@@ -161,7 +161,13 @@ export default function Home() {
         <section id="sponsors" className="bg-[hsl(var(--accent))] py-12 sm:py-16">
           <div className="section-wrap flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between md:gap-8">
             <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-5xl lg:text-6xl">Our sponsors.</h2>
-            <p className="max-w-[16rem] text-base leading-snug sm:text-lg">Our sponsors support the teams.</p>
+            <p className="max-w-sm text-base leading-snug sm:text-lg">
+              Our sponsors support the teams.{' '}
+              <a href="https://www.bioennopower.com" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-home-bioenno">
+                Bioenno Power
+              </a>{' '}
+              sponsors our NASA Moon Base Challenge team.
+            </p>
             <Link href="/sponsors" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid="link-home-sponsors">Check out our sponsors</Link>
           </div>
         </section>

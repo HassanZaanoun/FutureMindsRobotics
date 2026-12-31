@@ -118,6 +118,15 @@ export default function SponsorsPage() {
                           ))}
                         </ul>
                       ) : null}
+                      {section.id === 'moon-base' ? (
+                        <p className="max-w-xl text-base leading-relaxed" data-testid="text-bioenno-thanks">
+                          Thank you to{' '}
+                          <a href="https://www.bioennopower.com" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary-foreground))] underline-offset-4">
+                            Bioenno Power
+                          </a>{' '}
+                          for sponsoring our NASA Moon Base Challenge team.
+                        </p>
+                      ) : null}
                       {openToFirst ? (
                         <button type="button" onClick={() => openContact('contact')} className="inline-flex w-fit shrink-0 items-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-6 py-4 text-lg font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid={`button-first-sponsor-${section.id}`}>Want to be our first sponsor?</button>
                       ) : null}

@@ -30,7 +30,7 @@ export const pages: PageSeo[] = [
     path: '/sponsors',
     title: 'Sponsors · Future Minds Robotics',
     description:
-      'Sponsors who support Future Minds Robotics competition teams in Monroe Township, New Jersey.',
+      'Bioenno Power sponsors our NASA Moon Base Challenge team. Sponsors who support Future Minds Robotics competition teams in Monroe Township, New Jersey.',
   },
   {
     path: '/about',
